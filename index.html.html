@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sayang 💕</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Georgia', 'Segoe UI', serif;
+    background: linear-gradient(135deg, #ffe3ec 0%, #ffd1dc 40%, #ffc9de 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* floating hearts background */
+  .heart {
+    position: fixed;
+    top: -10%;
+    color: rgba(255, 105, 145, 0.35);
+    font-size: 20px;
+    animation: fall linear infinite;
+    pointer-events: none;
+    user-select: none;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .card {
+    position: relative;
+    width: 90%;
+    max-width: 480px;
+    min-height: 420px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(255, 105, 145, 0.35);
+    padding: 50px 36px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    animation: fadeIn 0.9s ease;
+  }
+  .page.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .emoji {
+    font-size: 46px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+  }
+
+  .text {
+    font-size: 1.4rem;
+    color: #7a2e45;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  .text.small {
+    font-size: 1.15rem;
+    color: #8a3b53;
+    font-weight: 400;
+  }
+
+  .signature {
+    margin-top: 6px;
+    font-size: 1rem;
+    color: #b5607d;
+    font-style: italic;
+  }
+
+  .next-btn {
+    margin-top: 34px;
+    padding: 13px 38px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff8fab, #ff6f91);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 20px rgba(255, 111, 145, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .next-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 12px 26px rgba(255, 111, 145, 0.55);
+  }
+  .next-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .dots {
+    position: absolute;
+    bottom: 18px;
+    display: flex;
+    gap: 7px;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 111, 145, 0.3);
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+  .dot.active {
+    background: #ff6f91;
+    transform: scale(1.3);
+  }
+
+  .final-hearts {
+    display: flex;
+    gap: 8px;
+    font-size: 22px;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="page active" data-index="0">
+    <div class="emoji">🌅</div>
+    <div class="text">Hi, good morning sayang</div>
+    <button class="next-btn" onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page" data-index="1">
+    <div class="emoji">🌧️</div>
+    <div class="text small">I know we've been going through a lot lately...</div>
+    <button class="next-btn" onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page" data-index="2">
+    <div class="emoji">💌</div>
+    <div class="text small">I just want to say that I'm sorry.</div>
+    <button class="next-btn" onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page" data-index="3">
+    <div class="emoji">😔</div>
+    <div class="text small">I'm sorry if I didn't meet your expectations.</div>
+    <button class="next-btn" onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page" data-index="4">
+    <div class="emoji">🥺</div>
+    <div class="text small">I'm sorry if I'm not good enough.</div>
+    <button class="next-btn" onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page" data-index="5">
+    <div class="emoji">💔</div>
+    <div class="text small">I'm sorry if I've made you suffer a lot.</div>
+    <button class="next-btn" onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page" data-index="6">
+    <div class="emoji">✨</div>
+    <div class="text small">But there's one thing I really want you to know...</div>
+    <button class="next-btn" onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page" data-index="7">
+    <div class="emoji">❤️</div>
+    <div class="text">I love you so much, sayang.</div>
+    <div class="text small">And I'm trying to be better, for you.</div>
+    <button class="next-btn" onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page" data-index="8">
+    <div class="emoji">🌸</div>
+    <div class="text">Have a great day at work, sayang.</div>
+    <div class="text small">May everything goes your way.</div>
+    <div class="final-hearts">💕 💗 💖 💓 💞</div>
+  </div>
+
+  <div class="dots"></div>
+</div>
+
+<script>
+  const pages = document.querySelectorAll('.page');
+  const dotsContainer = document.querySelector('.dots');
+  let current = 0;
+
+  pages.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.classList.add('dot');
+    if (i === 0) dot.classList.add('active');
+    dotsContainer.appendChild(dot);
+  });
+  const dots = document.querySelectorAll('.dot');
+
+  function nextPage() {
+    if (current < pages.length - 1) {
+      pages[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current++;
+      pages[current].classList.add('active');
+      dots[current].classList.add('active');
+    }
+  }
+
+  // floating hearts background
+  const heartsEmojis = ['💕','💗','💖','💓','🩷','❤️'];
+  for (let i = 0; i < 20; i++) {
+    const h = document.createElement('div');
+    h.classList.add('heart');
+    h.textContent = heartsEmojis[Math.floor(Math.random() * heartsEmojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (14 + Math.random() * 18) + 'px';
+    h.style.animationDuration = (8 + Math.random() * 10) + 's';
+    h.style.animationDelay = (Math.random() * 8) + 's';
+    document.body.appendChild(h);
+  }
+</script>
+
+</body>
+</html>
